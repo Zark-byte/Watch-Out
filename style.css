@@ -1,0 +1,395 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #1a1a1a;
+    color: #ffffff;
+    overflow: hidden;
+}
+
+/* 游戏容器 */
+.game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    padding: 20px;
+}
+
+/* 游戏头部 - 计分板和计时器 */
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 800px;
+    margin-bottom: 20px;
+    background-color: rgba(0, 0, 0, 0.7);
+    padding: 15px 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+.score-display,
+.timer-display {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.score-display h2,
+.timer-display h2 {
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+}
+
+#score,
+#high-score,
+#timer {
+    color: #00ff00;
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+/* 游戏区域 - 靶场 */
+.game-area {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    height: 500px;
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1507041957202-206673fcc342?auto=format&fit=crop&q=80&w=1000') center/cover no-repeat;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: none;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.7);
+}
+
+/* 目标类型介绍 */
+#target-info {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background-color: rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+    padding: 15px;
+    z-index: 50;
+    backdrop-filter: blur(5px);
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.info-item:last-child {
+    margin-bottom: 0;
+}
+
+.info-icon {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    margin-right: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.enemy-icon {
+    background-color: #f44336;
+    box-shadow: 0 0 8px rgba(244, 67, 54, 0.8);
+}
+
+.hostage-icon {
+    background-color: #2196F3;
+    box-shadow: 0 0 8px rgba(33, 150, 243, 0.8);
+}
+
+.bonus-icon {
+    background-color: #FFD700;
+    box-shadow: 0 0 8px rgba(255, 215, 0, 0.8);
+    border: 1px solid #FFA500;
+}
+
+/* 准星 */
+.crosshair {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 100;
+}
+
+.crosshair::before,
+.crosshair::after {
+    content: '';
+    position: absolute;
+    background-color: #ffffff;
+}
+
+.crosshair::before {
+    width: 2px;
+    height: 10px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.crosshair::after {
+    width: 10px;
+    height: 2px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* 游戏信息 */
+.game-info {
+    margin: 20px 0;
+    text-align: center;
+}
+
+.game-info p {
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.warning {
+    color: #ff6b6b;
+    font-weight: bold;
+}
+
+/* 游戏控制按钮 */
+.game-controls {
+    display: flex;
+    gap: 20px;
+}
+
+button {
+    padding: 12px 24px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #ffffff;
+    background-color: #4CAF50;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background-color: #45a049;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+#restart-button {
+    background-color: #f44336;
+}
+
+#restart-button:hover {
+    background-color: #da190b;
+}
+
+/* 目标样式 */
+.target {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    cursor: none;
+    transition: transform 0.2s ease;
+}
+
+.target:hover {
+    transform: scale(1.1);
+}
+
+.enemy {
+    background-color: #f44336;
+    background-image: url('https://svgshare.com/i/xo_.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.hostage {
+    background-color: #2196F3;
+    background-image: url('https://svgshare.com/i/xog.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    box-shadow: 0 0 15px rgba(33, 150, 243, 0.8);
+}
+
+/* 黄色bonus目标 */
+.target.bonus {
+    background-color: #FFD700; /* 金色表示bonus */
+    box-shadow: 0 0 20px rgba(255, 215, 0, 1);
+    border: 2px solid #FFA500;
+    animation: glow-pulse 1s infinite alternate;
+}
+
+@keyframes glow-pulse {
+    from {
+        box-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
+        transform: scale(1);
+    }
+    to {
+        box-shadow: 0 0 25px rgba(255, 215, 0, 1);
+        transform: scale(1.1);
+    }
+}
+
+/* 隐藏类 */
+.hidden {
+    display: none;
+}
+
+/* 游戏结束弹窗 */
+.game-over-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    visibility: hidden;
+    opacity: 0;
+    transition: visibility 0s, opacity 0.5s ease;
+}
+
+.game-over-modal.visible {
+    visibility: visible;
+    opacity: 1;
+}
+
+.modal-content {
+    background-color: #333;
+    padding: 40px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    animation: modal-appear 0.5s ease;
+}
+
+.modal-content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: #ff6b6b;
+}
+
+.modal-content p {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+}
+
+#final-score,
+#display-high-score {
+    color: #00ff00;
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+#play-again-button {
+    margin-top: 20px;
+    background-color: #4CAF50;
+}
+
+/* 动画效果 */
+@keyframes modal-appear {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes target-appear {
+    from {
+        opacity: 0;
+        transform: scale(0);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.target {
+    animation: target-appear 0.3s ease;
+}
+
+/* 射击效果 */
+@keyframes shoot {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.5);
+        opacity: 0.7;
+    }
+    100% {
+        transform: scale(0);
+        opacity: 0;
+    }
+}
+
+.shoot-effect {
+    animation: shoot 0.3s ease forwards;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .game-header {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .game-area {
+        height: 400px;
+    }
+    
+    .modal-content h2 {
+        font-size: 2rem;
+    }
+}
+
+/* 制作者名称样式 */
+#creator {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    z-index: 50;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    letter-spacing: 0.5px;
+}

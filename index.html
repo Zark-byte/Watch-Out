@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>射击游戏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <div class="score-display">
+                <h2>得分: <span id="score">0</span></h2>
+                <h2>最佳: <span id="high-score">0</span></h2>
+            </div>
+            <div class="timer-display">
+                <h2>时间: <span id="timer">60</span></h2>
+            </div>
+        </div>
+        
+        <div class="game-area" id="game-area">
+            <!-- 游戏场景将在这里动态生成 -->
+            <div class="crosshair" id="crosshair"></div>
+            
+            <!-- 目标类型介绍 -->
+            <div id="target-info">
+                <div class="info-item">
+                    <div class="info-icon enemy-icon"></div>
+                    <span>红色目标 (敌人) +10分起</span>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon hostage-icon"></div>
+                    <span>蓝色目标 (人质) -20分起</span>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon bonus-icon"></div>
+                    <span>黄色目标 (Bonus) +50分起</span>
+                </div>
+            </div>
+            
+            <!-- 制作者名称 -->
+            <div id="creator">By ZarkCHEN</div>
+        </div>
+        
+        <div class="game-info">
+            <p>移动鼠标瞄准，点击射击目标！</p>
+            <p class="warning">注意：不要射中人质！</p>
+        </div>
+        
+        <div class="game-controls">
+            <button id="start-button">开始游戏</button>
+            <button id="restart-button" class="hidden">重新开始</button>
+        </div>
+    </div>
+    
+    <!-- 游戏结束弹窗 -->
+    <div class="game-over-modal" id="game-over-modal">
+        <div class="modal-content">
+            <h2>游戏结束！</h2>
+            <p>你的得分: <span id="final-score">0</span></p>
+            <p>历史最佳: <span id="display-high-score">0</span></p>
+            <button id="play-again-button">再玩一次</button>
+        </div>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>
